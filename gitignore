@@ -1,0 +1,109 @@
+## .NET / C# .gitignore (Visual Studio, VS extensions, Rider, VS Code)
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+x64/
+x86/
+ARM/
+ARM64/
+out/
+artifacts/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+launchSettings.json.user
+*.rsuser
+*.vsidx
+*.vsp
+*.vspx
+*.sap
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Visual Studio extensions (VSIX)
+*.vsix
+*.pkgdef.merged
+extension.vsixmanifest.user
+*.vsixmanifest.user
+.vsext/
+
+# JetBrains Rider / ReSharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+.nuget/
+
+# Test results and coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+TestResults/
+BenchmarkDotNet.Artifacts/
+*.VisualState.xml
+.mutation-testing/
+
+# Publish output
+PublishScripts/
+*.pubxml
+*.pubxml.user
+*.publishproj
+csx/
+*.azurePubxml
+
+# Roslyn / analyzers / caches
+*.ide/
+.ionide/
+.fake/
+.cr/personal
+*.cache
+*.log
+*.tmp
+*.tmp_proj
+*.bak
+*.orig
+~$*
+
+# Secrets and local config (never commit)
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+*.pfx
+*.snk
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
