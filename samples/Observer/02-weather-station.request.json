@@ -1,0 +1,68 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "WeatherStation",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Temperature",
+            "type": "double",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Humidity",
+            "type": "double",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IWeatherObserver",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "WeatherStation",
+        "roles": {
+          "subject": "WeatherStation",
+          "observer": "IWeatherObserver",
+          "concreteObservers": [
+            "CurrentConditionsDisplay",
+            "StatisticsDisplay"
+          ]
+        },
+        "options": {
+          "notifyMethod": "OnMeasurementsChanged",
+          "collectionType": "HashSet"
+        },
+        "constraints": {
+          "mustHaveSubscribe": true,
+          "mustHaveUnsubscribe": true
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/WeatherStation.cs",
+        "content": "public partial class WeatherStation { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "PaymentProcessorCreator",
+        "type": "abstract"
+      },
+      {
+        "name": "IPaymentProcessor",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "FactoryMethod",
+        "target": "PaymentProcessorCreator",
+        "roles": {
+          "creator": "PaymentProcessorCreator",
+          "product": "IPaymentProcessor",
+          "concreteCreators": [
+            "CardProcessorCreator",
+            "WalletProcessorCreator"
+          ]
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

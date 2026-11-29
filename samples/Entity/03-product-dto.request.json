@@ -1,0 +1,72 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "ProductDto",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Sku",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Price",
+            "type": "decimal",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "type": "System.ComponentModel.Description",
+            "arguments": [
+              {
+                "value": "A product in the catalog"
+              }
+            ]
+          },
+          {
+            "type": "System.Diagnostics.DebuggerDisplay",
+            "arguments": [
+              {
+                "value": "{Name} ({Price})"
+              },
+              {
+                "name": "Type",
+                "value": "Product"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Entity",
+        "target": "ProductDto",
+        "options": {
+          "setter": "init"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

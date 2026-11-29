@@ -1,0 +1,67 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "Parcel",
+        "type": "class",
+        "properties": [
+          {
+            "name": "TrackingCode",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Status",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IParcelObserver",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "Parcel",
+        "roles": {
+          "subject": "Parcel",
+          "observer": "IParcelObserver",
+          "concreteObservers": [
+            "CustomerNotifier",
+            "WarehouseDashboard"
+          ]
+        },
+        "options": {
+          "notifyMethod": "StatusChanged",
+          "collectionType": "List",
+          "typedUpdate": true
+        },
+        "constraints": {
+          "mustHaveSubscribe": true,
+          "mustHaveUnsubscribe": true,
+          "subjectMustExist": true
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Parcel.cs",
+        "content": "namespace PatternGen.SampleApp; public partial class Parcel { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

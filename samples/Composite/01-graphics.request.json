@@ -1,0 +1,44 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "IGraphic",
+        "type": "interface"
+      },
+      {
+        "name": "Dot",
+        "type": "class"
+      },
+      {
+        "name": "CompoundGraphic",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Composite",
+        "target": "IGraphic",
+        "roles": {
+          "component": "IGraphic",
+          "leaf": "Dot",
+          "composite": "CompoundGraphic"
+        },
+        "options": {
+          "operationMethod": "Draw",
+          "collectionType": "List"
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "UserProfile",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Name",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Age",
+            "type": "int",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Email",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "UserProfileBuilder",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Entity",
+        "target": "UserProfile"
+      },
+      {
+        "pattern": "Builder",
+        "target": "UserProfile",
+        "roles": {
+          "product": "UserProfile",
+          "builder": "UserProfileBuilder"
+        },
+        "options": {
+          "generateWithMethods": true
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

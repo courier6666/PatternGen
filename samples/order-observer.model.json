@@ -1,0 +1,46 @@
+{
+  "usings": [ "System" ],
+  "entities": [
+    {
+      "name": "Order",
+      "type": "class",
+      "properties": [
+        { "name": "Id", "type": "Guid", "modifiers": [ "public" ] },
+        { "name": "Total", "type": "decimal", "modifiers": [ "public" ] }
+      ],
+      "methods": [
+        { "name": "Calculate", "returnType": "decimal", "params": [], "modifiers": [] }
+      ],
+      "interfaces": [ "IEntity" ],
+      "attributes": [ { "type": "Serializable", "arguments": [] } ]
+    },
+    {
+      "name": "IObserver",
+      "type": "interface",
+      "methods": [
+        { "name": "Update", "returnType": "void", "params": [ { "name": "subject", "type": "object" } ], "modifiers": [] }
+      ]
+    },
+    {
+      "name": "IGameService",
+      "type": "interface",
+      "methods": [
+        { "name": "StartGame", "returnType": "void", "params": [ { "name": "gameId", "type": "Guid" } ], "modifiers": [] }
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "Observer",
+      "target": "Order",
+      "roles": {
+        "subject": "Order",
+        "observer": "IObserver",
+        "concreteObservers": [ "LoggerObserver", "EmailNotifier" ]
+      },
+      "options": { "notifyMethod": "Notify", "collectionType": "List" },
+      "constraints": { "mustHaveSubscribe": true, "mustHaveUnsubscribe": true },
+      "usings": [ "System", "System.Collections.Generic" ]
+    }
+  ]
+}

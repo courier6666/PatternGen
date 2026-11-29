@@ -1,0 +1,48 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "ReportExporter",
+        "type": "class"
+      },
+      {
+        "name": "IExportStrategy",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Strategy",
+        "target": "ReportExporter",
+        "roles": {
+          "context": "ReportExporter",
+          "strategy": "IExportStrategy",
+          "concreteStrategies": [
+            "CsvExport",
+            "JsonExport"
+          ]
+        },
+        "options": {
+          "strategyProperty": "Exporter",
+          "strategyMethod": "Export"
+        },
+        "constraints": {
+          "mustHaveSetter": false
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/ReportExporter.cs",
+        "content": "public partial class ReportExporter { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

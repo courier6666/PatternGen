@@ -1,0 +1,67 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "InventoryItem",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Sku",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Quantity",
+            "type": "int",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IInventoryObserver",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "InventoryItem",
+        "roles": {
+          "subject": "InventoryItem",
+          "observer": "IInventoryObserver",
+          "concreteObservers": [
+            "RestockNotifier"
+          ]
+        },
+        "options": {
+          "notifyMethod": "RaiseChanged",
+          "collectionType": "Collection"
+        },
+        "constraints": {
+          "mustHaveSubscribe": true,
+          "mustHaveUnsubscribe": true
+        },
+        "usings": [
+          "System.Collections.ObjectModel"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/InventoryItem.cs",
+        "content": "public partial class InventoryItem { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "Invoice",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Id",
+            "type": "int",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Customer",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Total",
+            "type": "decimal",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IInvoiceRepository",
+        "type": "interface",
+        "usings": [
+          "System.Collections.Generic"
+        ],
+        "methods": [
+          {
+            "name": "Find",
+            "returnType": "Invoice",
+            "params": [
+              {
+                "name": "id",
+                "type": "int"
+              }
+            ],
+            "modifiers": []
+          },
+          {
+            "name": "Save",
+            "returnType": "void",
+            "params": [
+              {
+                "name": "invoice",
+                "type": "Invoice"
+              }
+            ],
+            "modifiers": []
+          },
+          {
+            "name": "All",
+            "returnType": "IReadOnlyList<Invoice>",
+            "params": [],
+            "modifiers": []
+          }
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Entity",
+        "target": "Invoice"
+      },
+      {
+        "pattern": "Entity",
+        "target": "IInvoiceRepository"
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "EmailMessage",
+        "type": "class",
+        "properties": [
+          {
+            "name": "To",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Subject",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Body",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "EmailMessageBuilder",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Builder",
+        "target": "EmailMessage",
+        "roles": {
+          "product": "EmailMessage",
+          "builder": "EmailMessageBuilder"
+        },
+        "options": {
+          "buildMethod": "Create"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/EmailMessage.cs",
+        "content": "public class EmailMessage { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

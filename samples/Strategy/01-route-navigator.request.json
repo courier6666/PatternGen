@@ -1,0 +1,64 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "RouteNavigator",
+        "type": "class",
+        "properties": [
+          {
+            "name": "From",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "To",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IRouteStrategy",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Strategy",
+        "target": "RouteNavigator",
+        "roles": {
+          "context": "RouteNavigator",
+          "strategy": "IRouteStrategy",
+          "concreteStrategies": [
+            "DrivingRoute",
+            "WalkingRoute"
+          ]
+        },
+        "options": {
+          "strategyProperty": "Route",
+          "strategyMethod": "BuildRoute"
+        },
+        "constraints": {
+          "mustHaveSetter": true
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/RouteNavigator.cs",
+        "content": "public partial class RouteNavigator { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

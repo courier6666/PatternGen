@@ -1,0 +1,52 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "StaffMember",
+        "type": "abstract",
+        "properties": [
+          {
+            "name": "Name",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ],
+        "methods": [
+          {
+            "name": "MonthlyPay",
+            "returnType": "decimal",
+            "params": [],
+            "modifiers": [
+              "public",
+              "abstract"
+            ]
+          },
+          {
+            "name": "Describe",
+            "returnType": "string",
+            "params": [],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Entity",
+        "target": "StaffMember"
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "LogisticsCreator",
+        "type": "abstract",
+        "methods": [
+          {
+            "name": "PlanDelivery",
+            "returnType": "string",
+            "params": [],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ITransport",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "FactoryMethod",
+        "target": "LogisticsCreator",
+        "roles": {
+          "creator": "LogisticsCreator",
+          "product": "ITransport",
+          "concreteCreators": [
+            "RoadLogistics",
+            "SeaLogistics"
+          ]
+        },
+        "options": {
+          "factoryMethod": "CreateTransport"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "Customer",
+        "type": "class",
+        "usings": [
+          "System"
+        ],
+        "properties": [
+          {
+            "name": "Id",
+            "type": "Guid",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Email",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ],
+        "methods": [
+          {
+            "name": "DisplayName",
+            "returnType": "string",
+            "params": [],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ],
+        "attributes": [
+          {
+            "type": "Serializable",
+            "arguments": []
+          }
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Entity",
+        "target": "Customer"
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

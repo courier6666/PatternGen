@@ -1,0 +1,53 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "Checkout",
+        "type": "class"
+      },
+      {
+        "name": "ITaxStrategy",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Strategy",
+        "target": "Checkout",
+        "roles": {
+          "context": "Checkout",
+          "strategy": "ITaxStrategy",
+          "concreteStrategies": [
+            "FlatTax",
+            "ProgressiveTax"
+          ]
+        },
+        "options": {
+          "strategyProperty": "Tax",
+          "strategyMethod": "Calculate",
+          "strategyReturnType": "decimal",
+          "strategyParameters": [
+            "decimal amount"
+          ]
+        },
+        "constraints": {
+          "mustHaveSetter": true,
+          "contextMustExist": true
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Checkout.cs",
+        "content": "namespace PatternGen.SampleApp; public partial class Checkout { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

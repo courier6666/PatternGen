@@ -1,0 +1,57 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "ImageCompressor",
+        "type": "class",
+        "properties": [
+          {
+            "name": "FileName",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ICompressionStrategy",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Strategy",
+        "target": "ImageCompressor",
+        "roles": {
+          "context": "ImageCompressor",
+          "strategy": "ICompressionStrategy",
+          "concreteStrategies": [
+            "PngCompression",
+            "JpegCompression"
+          ]
+        },
+        "options": {
+          "strategyProperty": "Compression",
+          "strategyMethod": "Compress"
+        },
+        "constraints": {
+          "mustHaveSetter": true
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/ImageCompressor.cs",
+        "content": "public partial class ImageCompressor { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

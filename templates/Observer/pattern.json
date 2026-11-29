@@ -1,0 +1,33 @@
+{
+  "pattern": "Observer",
+  "description": "A subject notifies registered observers when it changes.",
+  "roles": {
+    "subject": "string",
+    "observer": "string",
+    "concreteObservers": "set<string>"
+  },
+  "required": [ "subject", "observer" ],
+  "options": {
+    "notifyMethod": "string",
+    "collectionType": "enum:List|HashSet|Collection|ObservableCollection",
+    "typedUpdate": "bool"
+  },
+  "constraints": {
+    "mustHaveSubscribe": "bool",
+    "mustHaveUnsubscribe": "bool",
+    "subjectMustExist": "bool"
+  },
+  "specification": [
+    "IsClass(subject)",
+    "IsInterface(observer)",
+    "NotSame(subject, observer)"
+  ],
+  "constraintChecks": {
+    "subjectMustExist": [ "ExistsInProject(subject)" ]
+  },
+  "templates": [
+    { "file": "Subject.cs.tpl", "output": "{{roles.subject}}.Observable.cs" },
+    { "file": "Observer.cs.tpl", "output": "{{roles.observer}}.cs" },
+    { "file": "ConcreteObserver.cs.tpl", "output": "{{this}}.cs", "foreach": "roles.concreteObservers", "scaffold": true }
+  ]
+}

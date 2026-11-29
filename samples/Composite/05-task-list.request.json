@@ -1,0 +1,40 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "ITaskItem",
+        "type": "interface"
+      },
+      {
+        "name": "SimpleTask",
+        "type": "class"
+      },
+      {
+        "name": "TaskGroup",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Composite",
+        "target": "ITaskItem",
+        "roles": {
+          "component": "ITaskItem",
+          "leaf": "SimpleTask",
+          "composite": "TaskGroup"
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

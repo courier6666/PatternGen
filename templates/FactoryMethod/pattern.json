@@ -1,0 +1,24 @@
+{
+  "pattern": "FactoryMethod",
+  "description": "An abstract creator defers creating its product to subclasses.",
+  "roles": {
+    "creator": "string",
+    "product": "string",
+    "concreteCreators": "set<string>"
+  },
+  "required": [ "creator", "product" ],
+  "options": {
+    "factoryMethod": "string"
+  },
+  "constraints": {},
+  "specification": [
+    "IsClass(creator)",
+    "IsInterface(product)",
+    "NotSame(creator, product)"
+  ],
+  "templates": [
+    { "file": "Creator.cs.tpl", "output": "{{roles.creator}}.cs" },
+    { "file": "Product.cs.tpl", "output": "{{roles.product}}.cs" },
+    { "file": "ConcreteCreator.cs.tpl", "output": "{{this}}.cs", "foreach": "roles.concreteCreators", "scaffold": true }
+  ]
+}

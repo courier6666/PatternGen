@@ -1,0 +1,63 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "Computer",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Cpu",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "RamGb",
+            "type": "int",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "StorageGb",
+            "type": "int",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ComputerBuilder",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Builder",
+        "target": "Computer",
+        "roles": {
+          "product": "Computer",
+          "builder": "ComputerBuilder"
+        },
+        "options": {
+          "buildMethod": "Assemble"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/Computer.cs",
+        "content": "public class Computer { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

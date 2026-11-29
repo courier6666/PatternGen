@@ -1,0 +1,63 @@
+{
+  "model": {
+    "usings": [ "System" ],
+    "entities": [
+      { "name": "Order", "type": "class" },
+      { "name": "Customer", "type": "class" },
+      { "name": "Shipment", "type": "class" },
+      { "name": "IOrderObserver", "type": "interface" },
+      { "name": "ICustomerObserver", "type": "interface" },
+      { "name": "IShipmentObserver", "type": "interface" }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "Order",
+        "roles": {
+          "subject": "Order",
+          "observer": "IOrderObserver",
+          "concreteObservers": [ "OrderLogger", "OrderEmailer" ]
+        },
+        "options": { "notifyMethod": "OnChanged", "collectionType": "List" },
+        "constraints": { "mustHaveSubscribe": true, "mustHaveUnsubscribe": true },
+        "usings": [ "System.Collections.Generic" ]
+      },
+      {
+        "pattern": "Observer",
+        "target": "Customer",
+        "roles": {
+          "subject": "Customer",
+          "observer": "ICustomerObserver",
+          "concreteObservers": [ "CustomerAuditLogger" ]
+        },
+        "options": { "notifyMethod": "OnUpdated", "collectionType": "List" },
+        "constraints": { "mustHaveSubscribe": true, "mustHaveUnsubscribe": false },
+        "usings": [ "System.Collections.Generic" ]
+      },
+      {
+        "pattern": "Observer",
+        "target": "Shipment",
+        "roles": {
+          "subject": "Shipment",
+          "observer": "IShipmentObserver",
+          "concreteObservers": [ "ShipmentTracker" ]
+        },
+        "options": { "notifyMethod": "Notify", "collectionType": "HashSet" },
+        "constraints": { "mustHaveSubscribe": true, "mustHaveUnsubscribe": true },
+        "usings": [ "System.Collections.Generic" ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "MultiPatternApp",
+    "rootNamespace": "MultiPatternApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      { "path": "Models/Order.cs", "content": "public partial class Order { }" },
+      { "path": "Models/Customer.cs", "content": "public partial class Customer { }" },
+      { "path": "Models/Shipment.cs", "content": "public partial class Shipment { }" }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

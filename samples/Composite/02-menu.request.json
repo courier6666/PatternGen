@@ -1,0 +1,44 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "IMenuItem",
+        "type": "interface"
+      },
+      {
+        "name": "MenuLink",
+        "type": "class"
+      },
+      {
+        "name": "SubMenu",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Composite",
+        "target": "IMenuItem",
+        "roles": {
+          "component": "IMenuItem",
+          "leaf": "MenuLink",
+          "composite": "SubMenu"
+        },
+        "options": {
+          "operationMethod": "Render",
+          "collectionType": "List"
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

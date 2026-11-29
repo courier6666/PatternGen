@@ -1,0 +1,53 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "SqlQuery",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Table",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Where",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SqlQueryBuilder",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Builder",
+        "target": "SqlQuery",
+        "roles": {
+          "product": "SqlQuery",
+          "builder": "SqlQueryBuilder"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/SqlQuery.cs",
+        "content": "public class SqlQuery { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

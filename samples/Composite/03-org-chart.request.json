@@ -1,0 +1,44 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "IOrgUnit",
+        "type": "interface"
+      },
+      {
+        "name": "Employee",
+        "type": "class"
+      },
+      {
+        "name": "Department",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Composite",
+        "target": "IOrgUnit",
+        "roles": {
+          "component": "IOrgUnit",
+          "leaf": "Employee",
+          "composite": "Department"
+        },
+        "options": {
+          "operationMethod": "ShowStructure",
+          "collectionType": "List"
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

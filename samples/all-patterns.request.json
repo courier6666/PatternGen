@@ -1,0 +1,65 @@
+{
+  "model": {
+    "entities": [
+      { "name": "Order", "type": "class" },
+      { "name": "IOrderObserver", "type": "interface" },
+      { "name": "DocumentCreator", "type": "abstract" },
+      { "name": "IDocument", "type": "interface" },
+      { "name": "Sorter", "type": "class" },
+      { "name": "ISortStrategy", "type": "interface" },
+      { "name": "House", "type": "class" },
+      { "name": "HouseBuilder", "type": "class" },
+      { "name": "IFileSystemNode", "type": "interface" },
+      { "name": "FileNode", "type": "class" },
+      { "name": "DirectoryNode", "type": "class" }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "Order",
+        "roles": { "subject": "Order", "observer": "IOrderObserver", "concreteObservers": [ "OrderLogger" ] },
+        "options": { "notifyMethod": "Notify", "collectionType": "List" },
+        "constraints": { "mustHaveSubscribe": true, "mustHaveUnsubscribe": true },
+        "usings": [ "System", "System.Collections.Generic" ]
+      },
+      {
+        "pattern": "FactoryMethod",
+        "target": "DocumentCreator",
+        "roles": { "creator": "DocumentCreator", "product": "IDocument", "concreteCreators": [ "PdfCreator" ] },
+        "options": { "factoryMethod": "CreateDocument" }
+      },
+      {
+        "pattern": "Strategy",
+        "target": "Sorter",
+        "roles": { "context": "Sorter", "strategy": "ISortStrategy", "concreteStrategies": [ "QuickSort", "MergeSort" ] },
+        "options": { "strategyProperty": "Algorithm", "strategyMethod": "Sort" },
+        "constraints": { "mustHaveSetter": true }
+      },
+      {
+        "pattern": "Builder",
+        "target": "House",
+        "roles": { "product": "House", "builder": "HouseBuilder" },
+        "options": { "buildMethod": "Build" }
+      },
+      {
+        "pattern": "Composite",
+        "target": "IFileSystemNode",
+        "roles": { "component": "IFileSystemNode", "leaf": "FileNode", "composite": "DirectoryNode" },
+        "options": { "operationMethod": "Print", "collectionType": "List" },
+        "usings": [ "System.Collections.Generic" ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "AllPatternsApp",
+    "rootNamespace": "AllPatternsApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      { "path": "Models/Order.cs", "content": "public partial class Order { }" },
+      { "path": "Models/Sorter.cs", "content": "public partial class Sorter { }" },
+      { "path": "Models/House.cs", "content": "public partial class House { }" }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

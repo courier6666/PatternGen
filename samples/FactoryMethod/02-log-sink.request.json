@@ -1,0 +1,39 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "LogSinkCreator",
+        "type": "abstract"
+      },
+      {
+        "name": "ILogSink",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "FactoryMethod",
+        "target": "LogSinkCreator",
+        "roles": {
+          "creator": "LogSinkCreator",
+          "product": "ILogSink",
+          "concreteCreators": [
+            "ConsoleLogSinkCreator",
+            "MemoryLogSinkCreator"
+          ]
+        },
+        "options": {
+          "factoryMethod": "CreateSink"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

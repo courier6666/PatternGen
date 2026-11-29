@@ -1,0 +1,14 @@
+{
+  "pattern": "Entity",
+  "description": "Generates the target entity itself: attributes, base types, properties and method signatures. Method bodies go to a scaffold the user owns.",
+  "roles": {},
+  "options": {
+    "setter": "enum:set|init|none"
+  },
+  "constraints": {},
+  "specification": [],
+  "templates": [
+    { "file": "Entity.cs.tpl", "output": "{{target}}.cs" },
+    { "file": "Behavior.cs.tpl", "output": "{{target}}.Behavior.cs", "when": "entity.hasBehavior", "scaffold": true }
+  ]
+}

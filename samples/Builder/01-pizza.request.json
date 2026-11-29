@@ -1,0 +1,56 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "Pizza",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Size",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Toppings",
+            "type": "List<string>",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "PizzaBuilder",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Builder",
+        "target": "Pizza",
+        "roles": {
+          "product": "Pizza",
+          "builder": "PizzaBuilder"
+        },
+        "options": {
+          "buildMethod": "Build"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/Pizza.cs",
+        "content": "public class Pizza { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

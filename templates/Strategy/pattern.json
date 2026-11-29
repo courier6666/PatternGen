@@ -1,0 +1,33 @@
+{
+  "pattern": "Strategy",
+  "description": "A context delegates an operation to an interchangeable strategy object.",
+  "roles": {
+    "context": "string",
+    "strategy": "string",
+    "concreteStrategies": "set<string>"
+  },
+  "required": [ "context", "strategy" ],
+  "options": {
+    "strategyProperty": "string",
+    "strategyMethod": "string",
+    "strategyReturnType": "string",
+    "strategyParameters": "set<string>"
+  },
+  "constraints": {
+    "mustHaveSetter": "bool",
+    "contextMustExist": "bool"
+  },
+  "specification": [
+    "IsClass(context)",
+    "IsInterface(strategy)",
+    "NotSame(context, strategy)"
+  ],
+  "constraintChecks": {
+    "contextMustExist": [ "ExistsInProject(context)" ]
+  },
+  "templates": [
+    { "file": "Context.cs.tpl", "output": "{{roles.context}}.Strategy.cs" },
+    { "file": "Strategy.cs.tpl", "output": "{{roles.strategy}}.cs" },
+    { "file": "ConcreteStrategy.cs.tpl", "output": "{{this}}.cs", "foreach": "roles.concreteStrategies", "scaffold": true }
+  ]
+}

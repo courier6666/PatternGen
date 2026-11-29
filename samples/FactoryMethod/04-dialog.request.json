@@ -1,0 +1,49 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "DialogCreator",
+        "type": "abstract",
+        "methods": [
+          {
+            "name": "RenderDialog",
+            "returnType": "string",
+            "params": [],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IButton",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "FactoryMethod",
+        "target": "DialogCreator",
+        "roles": {
+          "creator": "DialogCreator",
+          "product": "IButton",
+          "concreteCreators": [
+            "WindowsDialog",
+            "WebDialog"
+          ]
+        },
+        "options": {
+          "factoryMethod": "CreateButton"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

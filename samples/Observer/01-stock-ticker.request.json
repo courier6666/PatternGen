@@ -1,0 +1,98 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "StockTicker",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Symbol",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Price",
+            "type": "decimal",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ],
+        "methods": [
+          {
+            "name": "UpdatePrice",
+            "returnType": "void",
+            "params": [
+              {
+                "name": "price",
+                "type": "decimal"
+              }
+            ],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IStockObserver",
+        "type": "interface",
+        "methods": [
+          {
+            "name": "Update",
+            "returnType": "void",
+            "params": [
+              {
+                "name": "subject",
+                "type": "object"
+              }
+            ],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "StockTicker",
+        "roles": {
+          "subject": "StockTicker",
+          "observer": "IStockObserver",
+          "concreteObservers": [
+            "PriceDisplay",
+            "PriceAlert"
+          ]
+        },
+        "options": {
+          "notifyMethod": "Notify",
+          "collectionType": "List"
+        },
+        "constraints": {
+          "mustHaveSubscribe": true,
+          "mustHaveUnsubscribe": true
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/StockTicker.cs",
+        "content": "public partial class StockTicker { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

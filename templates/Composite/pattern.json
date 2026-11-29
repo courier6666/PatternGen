@@ -1,0 +1,26 @@
+{
+  "pattern": "Composite",
+  "description": "Leaves and composites share one interface, so a tree is handled like a single object.",
+  "roles": {
+    "component": "string",
+    "leaf": "string",
+    "composite": "string"
+  },
+  "required": [ "component", "leaf", "composite" ],
+  "options": {
+    "operationMethod": "string",
+    "collectionType": "enum:List|HashSet|Collection|ObservableCollection"
+  },
+  "constraints": {},
+  "specification": [
+    "IsInterface(component)",
+    "IsClass(leaf)",
+    "IsClass(composite)",
+    "NotSame(leaf, composite)"
+  ],
+  "templates": [
+    { "file": "Component.cs.tpl", "output": "{{roles.component}}.cs" },
+    { "file": "Composite.cs.tpl", "output": "{{roles.composite}}.cs" },
+    { "file": "Leaf.cs.tpl", "output": "{{roles.leaf}}.cs", "scaffold": true }
+  ]
+}

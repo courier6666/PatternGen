@@ -1,0 +1,56 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "HttpRequestSpec",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Method",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Url",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "HttpRequestSpecBuilder",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Builder",
+        "target": "HttpRequestSpec",
+        "roles": {
+          "product": "HttpRequestSpec",
+          "builder": "HttpRequestSpecBuilder"
+        },
+        "options": {
+          "buildMethod": "ToRequest"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/HttpRequestSpec.cs",
+        "content": "public class HttpRequestSpec { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

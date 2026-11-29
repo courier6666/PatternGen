@@ -1,0 +1,677 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://patterngen.local/model.schema.json",
+  "title": "PatternGen model",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "namespace": {
+      "type": "string",
+      "description": "Namespace for all generated code; \"\" = global. Omit to infer it."
+    },
+    "usings": {
+      "$ref": "#/definitions/stringList"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/entity"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern"
+        ],
+        "properties": {
+          "pattern": {
+            "description": "Pattern type from the template catalog.",
+            "enum": [
+              "Builder",
+              "Composite",
+              "Entity",
+              "FactoryMethod",
+              "Observer",
+              "Strategy"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "pattern": {
+                  "const": "Builder"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/pattern.Builder"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pattern": {
+                  "const": "Composite"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/pattern.Composite"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pattern": {
+                  "const": "Entity"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/pattern.Entity"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pattern": {
+                  "const": "FactoryMethod"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/pattern.FactoryMethod"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pattern": {
+                  "const": "Observer"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/pattern.Observer"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pattern": {
+                  "const": "Strategy"
+                }
+              },
+              "required": [
+                "pattern"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/pattern.Strategy"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "entity": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "class",
+            "interface",
+            "abstract"
+          ]
+        },
+        "usings": {
+          "$ref": "#/definitions/stringList"
+        },
+        "baseClass": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interfaces": {
+          "$ref": "#/definitions/stringList"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "modifiers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "public",
+                    "private",
+                    "protected",
+                    "internal",
+                    "static",
+                    "virtual",
+                    "abstract"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "returnType": {
+                "type": "string"
+              },
+              "params": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "modifiers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "public",
+                    "private",
+                    "protected",
+                    "internal",
+                    "static",
+                    "virtual",
+                    "abstract",
+                    "async"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pattern.Builder": {
+      "type": "object",
+      "description": "A builder assembles a product step by step; each build call returns a new product.",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "target"
+      ],
+      "properties": {
+        "pattern": {
+          "const": "Builder"
+        },
+        "target": {
+          "type": "string",
+          "description": "Name of an entity in 'entities'."
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "usings": {
+          "$ref": "#/definitions/stringList"
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "product": {
+              "type": "string"
+            },
+            "builder": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product",
+            "builder"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "buildMethod": {
+              "type": "string"
+            },
+            "generateWithMethods": {
+              "type": "boolean"
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "productMustExist": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "pattern.Composite": {
+      "type": "object",
+      "description": "Leaves and composites share one interface, so a tree is handled like a single object.",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "target"
+      ],
+      "properties": {
+        "pattern": {
+          "const": "Composite"
+        },
+        "target": {
+          "type": "string",
+          "description": "Name of an entity in 'entities'."
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "usings": {
+          "$ref": "#/definitions/stringList"
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "component": {
+              "type": "string"
+            },
+            "leaf": {
+              "type": "string"
+            },
+            "composite": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "component",
+            "leaf",
+            "composite"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "operationMethod": {
+              "type": "string"
+            },
+            "collectionType": {
+              "type": "string",
+              "enum": [
+                "List",
+                "HashSet",
+                "Collection",
+                "ObservableCollection"
+              ]
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        }
+      }
+    },
+    "pattern.Entity": {
+      "type": "object",
+      "description": "Generates the target entity itself: attributes, base types, properties and method signatures. Method bodies go to a scaffold the user owns.",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "target"
+      ],
+      "properties": {
+        "pattern": {
+          "const": "Entity"
+        },
+        "target": {
+          "type": "string",
+          "description": "Name of an entity in 'entities'."
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "usings": {
+          "$ref": "#/definitions/stringList"
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "setter": {
+              "type": "string",
+              "enum": [
+                "set",
+                "init",
+                "none"
+              ]
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        }
+      }
+    },
+    "pattern.FactoryMethod": {
+      "type": "object",
+      "description": "An abstract creator defers creating its product to subclasses.",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "target"
+      ],
+      "properties": {
+        "pattern": {
+          "const": "FactoryMethod"
+        },
+        "target": {
+          "type": "string",
+          "description": "Name of an entity in 'entities'."
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "usings": {
+          "$ref": "#/definitions/stringList"
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "creator": {
+              "type": "string"
+            },
+            "product": {
+              "type": "string"
+            },
+            "concreteCreators": {
+              "$ref": "#/definitions/stringList"
+            }
+          },
+          "required": [
+            "creator",
+            "product"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "factoryMethod": {
+              "type": "string"
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        }
+      }
+    },
+    "pattern.Observer": {
+      "type": "object",
+      "description": "A subject notifies registered observers when it changes.",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "target"
+      ],
+      "properties": {
+        "pattern": {
+          "const": "Observer"
+        },
+        "target": {
+          "type": "string",
+          "description": "Name of an entity in 'entities'."
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "usings": {
+          "$ref": "#/definitions/stringList"
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "subject": {
+              "type": "string"
+            },
+            "observer": {
+              "type": "string"
+            },
+            "concreteObservers": {
+              "$ref": "#/definitions/stringList"
+            }
+          },
+          "required": [
+            "subject",
+            "observer"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "notifyMethod": {
+              "type": "string"
+            },
+            "collectionType": {
+              "type": "string",
+              "enum": [
+                "List",
+                "HashSet",
+                "Collection",
+                "ObservableCollection"
+              ]
+            },
+            "typedUpdate": {
+              "type": "boolean"
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mustHaveSubscribe": {
+              "type": "boolean"
+            },
+            "mustHaveUnsubscribe": {
+              "type": "boolean"
+            },
+            "subjectMustExist": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "pattern.Strategy": {
+      "type": "object",
+      "description": "A context delegates an operation to an interchangeable strategy object.",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "target"
+      ],
+      "properties": {
+        "pattern": {
+          "const": "Strategy"
+        },
+        "target": {
+          "type": "string",
+          "description": "Name of an entity in 'entities'."
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "usings": {
+          "$ref": "#/definitions/stringList"
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "string"
+            },
+            "strategy": {
+              "type": "string"
+            },
+            "concreteStrategies": {
+              "$ref": "#/definitions/stringList"
+            }
+          },
+          "required": [
+            "context",
+            "strategy"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strategyProperty": {
+              "type": "string"
+            },
+            "strategyMethod": {
+              "type": "string"
+            },
+            "strategyReturnType": {
+              "type": "string"
+            },
+            "strategyParameters": {
+              "$ref": "#/definitions/stringList"
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mustHaveSetter": {
+              "type": "boolean"
+            },
+            "contextMustExist": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

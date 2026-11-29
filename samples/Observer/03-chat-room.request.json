@@ -1,0 +1,76 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "ChatRoom",
+        "type": "class",
+        "properties": [
+          {
+            "name": "LastMessage",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ],
+        "methods": [
+          {
+            "name": "Post",
+            "returnType": "void",
+            "params": [
+              {
+                "name": "message",
+                "type": "string"
+              }
+            ],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IChatParticipant",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "ChatRoom",
+        "roles": {
+          "subject": "ChatRoom",
+          "observer": "IChatParticipant",
+          "concreteObservers": [
+            "ChatUser",
+            "ChatBot"
+          ]
+        },
+        "options": {
+          "notifyMethod": "Broadcast",
+          "collectionType": "List"
+        },
+        "constraints": {
+          "mustHaveSubscribe": true,
+          "mustHaveUnsubscribe": false
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/ChatRoom.cs",
+        "content": "public partial class ChatRoom { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

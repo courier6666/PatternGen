@@ -1,0 +1,49 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "ReportCreator",
+        "type": "abstract",
+        "methods": [
+          {
+            "name": "Publish",
+            "returnType": "string",
+            "params": [],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IReport",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "FactoryMethod",
+        "target": "ReportCreator",
+        "roles": {
+          "creator": "ReportCreator",
+          "product": "IReport",
+          "concreteCreators": [
+            "SalesReportCreator",
+            "AuditReportCreator"
+          ]
+        },
+        "options": {
+          "factoryMethod": "CreateReport"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

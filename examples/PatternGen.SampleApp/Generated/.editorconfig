@@ -1,0 +1,4 @@
+# Files in this folder are produced by PatternGen (see ../regenerate.ps1). Do not edit them by hand.
+# Marking them as generated disables analyzers and the nullable context for them, like any generated code.
+[*.cs]
+generated_code = true

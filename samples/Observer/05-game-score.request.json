@@ -1,0 +1,67 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "GameScore",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Player",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Points",
+            "type": "int",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IScoreboard",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Observer",
+        "target": "GameScore",
+        "roles": {
+          "subject": "GameScore",
+          "observer": "IScoreboard",
+          "concreteObservers": [
+            "LeaderboardScoreboard"
+          ]
+        },
+        "options": {
+          "notifyMethod": "PublishScore",
+          "collectionType": "List"
+        },
+        "constraints": {
+          "mustHaveSubscribe": false,
+          "mustHaveUnsubscribe": false
+        },
+        "usings": [
+          "System.Collections.Generic"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/GameScore.cs",
+        "content": "public partial class GameScore { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "IFileSystemItem",
+        "type": "interface"
+      },
+      {
+        "name": "FileItem",
+        "type": "class"
+      },
+      {
+        "name": "Folder",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Composite",
+        "target": "IFileSystemItem",
+        "roles": {
+          "component": "IFileSystemItem",
+          "leaf": "FileItem",
+          "composite": "Folder"
+        },
+        "options": {
+          "operationMethod": "PrintTree",
+          "collectionType": "List"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

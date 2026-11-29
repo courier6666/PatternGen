@@ -1,0 +1,50 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "TextFormatter",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Text",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ICaseStrategy",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Strategy",
+        "target": "TextFormatter",
+        "roles": {
+          "context": "TextFormatter",
+          "strategy": "ICaseStrategy",
+          "concreteStrategies": [
+            "UpperCaseStrategy",
+            "LowerCaseStrategy"
+          ]
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/TextFormatter.cs",
+        "content": "public partial class TextFormatter { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "pattern": "Builder",
+  "description": "A builder assembles a product step by step; each build call returns a new product.",
+  "roles": {
+    "product": "string",
+    "builder": "string"
+  },
+  "required": [ "product", "builder" ],
+  "options": {
+    "buildMethod": "string",
+    "generateWithMethods": "bool"
+  },
+  "constraints": {
+    "productMustExist": "bool"
+  },
+  "specification": [
+    "IsClass(product)",
+    "IsClass(builder)",
+    "NotSame(product, builder)"
+  ],
+  "constraintChecks": {
+    "productMustExist": [ "ExistsInProject(product)" ]
+  },
+  "templates": [
+    { "file": "Builder.cs.tpl", "output": "{{roles.builder}}.cs" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "ShoppingCart",
+        "type": "class",
+        "properties": [
+          {
+            "name": "Subtotal",
+            "type": "decimal",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Total",
+            "type": "decimal",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "IDiscountStrategy",
+        "type": "interface"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Strategy",
+        "target": "ShoppingCart",
+        "roles": {
+          "context": "ShoppingCart",
+          "strategy": "IDiscountStrategy",
+          "concreteStrategies": [
+            "NoDiscount",
+            "SeasonalDiscount"
+          ]
+        },
+        "options": {
+          "strategyProperty": "Discount",
+          "strategyMethod": "ApplyDiscount"
+        },
+        "constraints": {
+          "mustHaveSetter": true
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [
+      {
+        "path": "Models/ShoppingCart.cs",
+        "content": "public partial class ShoppingCart { }"
+      }
+    ],
+    "references": [],
+    "projectReferences": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "IBomPart",
+        "type": "interface"
+      },
+      {
+        "name": "Screw",
+        "type": "class"
+      },
+      {
+        "name": "MachineAssembly",
+        "type": "class"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Composite",
+        "target": "IBomPart",
+        "roles": {
+          "component": "IBomPart",
+          "leaf": "Screw",
+          "composite": "MachineAssembly"
+        },
+        "options": {
+          "operationMethod": "PrintCost",
+          "collectionType": "Collection"
+        },
+        "usings": [
+          "System.Collections.ObjectModel"
+        ]
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

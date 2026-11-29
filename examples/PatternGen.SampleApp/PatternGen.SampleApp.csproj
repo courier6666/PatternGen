@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>PatternGen.SampleApp</RootNamespace>
+    <Nullable>enable</Nullable>
+    <!-- Disabled on purpose: the backend verifies generated code against the source files sent in
+         projectContext, and SDK-generated global usings (obj/*.GlobalUsings.g.cs) are not part of them. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,76 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "IShape",
+        "type": "interface",
+        "properties": [
+          {
+            "name": "Name",
+            "type": "string",
+            "modifiers": []
+          }
+        ],
+        "methods": [
+          {
+            "name": "Area",
+            "returnType": "double",
+            "params": [],
+            "modifiers": []
+          }
+        ]
+      },
+      {
+        "name": "Circle",
+        "type": "class",
+        "interfaces": [
+          "IShape"
+        ],
+        "properties": [
+          {
+            "name": "Name",
+            "type": "string",
+            "modifiers": [
+              "public"
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "double",
+            "modifiers": [
+              "public"
+            ]
+          }
+        ],
+        "methods": [
+          {
+            "name": "Area",
+            "returnType": "double",
+            "params": [],
+            "modifiers": [
+              "public"
+            ]
+          }
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "Entity",
+        "target": "IShape"
+      },
+      {
+        "pattern": "Entity",
+        "target": "Circle"
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

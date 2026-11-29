@@ -1,0 +1,59 @@
+{
+  "model": {
+    "entities": [
+      {
+        "name": "NotificationCreator",
+        "type": "abstract"
+      },
+      {
+        "name": "INotification",
+        "type": "interface",
+        "properties": [
+          {
+            "name": "Channel",
+            "type": "string",
+            "modifiers": []
+          }
+        ],
+        "methods": [
+          {
+            "name": "Send",
+            "returnType": "string",
+            "params": [
+              {
+                "name": "recipient",
+                "type": "string"
+              }
+            ],
+            "modifiers": []
+          }
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "FactoryMethod",
+        "target": "NotificationCreator",
+        "roles": {
+          "creator": "NotificationCreator",
+          "product": "INotification",
+          "concreteCreators": [
+            "EmailNotificationCreator",
+            "SmsNotificationCreator"
+          ]
+        },
+        "options": {
+          "factoryMethod": "CreateNotification"
+        }
+      }
+    ]
+  },
+  "projectContext": {
+    "projectName": "PatternGen.SampleApp",
+    "rootNamespace": "PatternGen.SampleApp",
+    "targetFramework": "net8.0",
+    "sourceFiles": [],
+    "references": [],
+    "projectReferences": []
+  }
+}

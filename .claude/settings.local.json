@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet *)",
+      "Bash(ASPNETCORE_URLS=http://127.0.0.1:5080 dotnet run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:5080/health)",
+      "Bash(curl -s http://127.0.0.1:5080/health)",
+      "Bash(curl -s http://127.0.0.1:5080/api/patterns)",
+      "Bash(curl -v http://127.0.0.1:5080/api/patterns)",
+      "Bash(taskkill //F //IM dotnet.exe)",
+      "Bash(ASPNETCORE_URLS=http://127.0.0.1:5080 ASPNETCORE_ENVIRONMENT=Development dotnet run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:5080/health)",
+      "Bash(curl -s -X POST http://127.0.0.1:5080/api/generate -H 'Content-Type: application/json' --data @samples/order-observer.request.json -w '\\\\n--- HTTP %{http_code} ---\\\\n')",
+      "Read(//tmp/**)",
+      "Bash(python -c \"import json,sys; raw=sys.stdin.read\\(\\); body,status=raw.rsplit\\('--- HTTP ',1\\); r=json.loads\\(body\\); print\\(f'success={r[\\\\\"success\\\\\"]}, files={len\\(r[\\\\\"files\\\\\"]\\)}, diagnostics={len\\(r[\\\\\"diagnostics\\\\\"]\\)}'\\); [print\\(f'  - {f[\\\\\"relativePath\\\\\"]} \\({len\\(f[\\\\\"content\\\\\"]\\)} chars\\)'\\) for f in r['files']]; print\\('--- HTTP',status.strip\\(\\)\\)\")",
+      "Bash(curl -s -X POST http://127.0.0.1:5080/api/generate -H \"Content-Type: application/json\" --data @samples/multi-observer.request.json -w \"\\\\nHTTP %{http_code}\\\\n\")",
+      "PowerShell(& \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\" src\\\\PatternGen.Vsix\\\\PatternGen.Vsix.csproj /restore /p:Configuration=Release /nologo /v:m 2>&1 | Select-Object -Last 60)",
+      "PowerShell(& \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\" src\\\\PatternGen.Vsix\\\\PatternGen.Vsix.csproj /p:Configuration=Release /nologo /v:m 2>&1 | Select-Object -Last 50)",
+      "PowerShell(& \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\" src\\\\PatternGen.Vsix\\\\PatternGen.Vsix.csproj /p:Configuration=Release /nologo /v:m 2>&1 | Select-Object -Last 30)",
+      "PowerShell(& \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\" src\\\\PatternGen.Vsix\\\\PatternGen.Vsix.csproj /p:Configuration=Release /t:CreateVsixContainer /nologo /v:m 2>&1 | Select-Object -Last 15)",
+      "PowerShell(& \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\" src\\\\PatternGen.Vsix\\\\PatternGen.Vsix.csproj /p:Configuration=Release /t:CreateVsixContainer /nologo /v:m 2>&1 | Select-Object -Last 10)",
+      "PowerShell(& \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\" src\\\\PatternGen.Vsix\\\\PatternGen.Vsix.csproj /p:Configuration=Release /t:Rebuild /nologo /v:m 2>&1 | Select-Object -Last 10)",
+      "PowerShell(& \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\" src\\\\PatternGen.Vsix\\\\PatternGen.Vsix.csproj /p:Configuration=Release /p:TemplateOutputDirectory=obj\\\\Release\\\\templates\\\\ /t:GeneratePkgDef /nologo /v:m 2>&1 | Select-Object -Last 8)",
+      "PowerShell(foreach \\($f in Get-ChildItem templates -Recurse -File\\) { \"=== $\\($f.FullName\\)\"; Get-Content $f.FullName -Raw }; foreach \\($f in Get-ChildItem samples -File\\) { \"=== $\\($f.FullName\\)\"; Get-Content $f.FullName -Raw })",
+      "PowerShell($files = 'src/PatternGen.Core/Pipeline/GenerationPipeline.cs','src/PatternGen.Core/Verification/RoslynStaticVerifier.cs','src/PatternGen.Core/Generation/Context/TemplateContextFactory.cs','src/PatternGen.Core/Patterns/Strategy/StrategyPatternParser.cs','src/PatternGen.Core/Modeling/Parsing/ModelJsonParser.cs','tests/PatternGen.Core.Tests/MorePatternsTests.cs','tests/PatternGen.Core.Tests/GoldenObserverTests.cs','tests/PatternGen.Core.Tests/TemplatesRoot.cs','tests/PatternGen.Core.Tests/PatternGen.Core.Tests.csproj','tests/PatternGen.Api.Tests/GenerateEndpointTests.cs','tests/PatternGen.Api.Tests/PatternGenApiFactory.cs','tests/PatternGen.Api.Tests/PatternGen.Api.Tests.csproj','src/PatternGen.Api/Program.cs','src/PatternGen.Api/Endpoints/GenerateEndpoints.cs','Directory.Build.props','PatternGen.sln'; foreach \\($f in $files\\) { \"=== $f\"; Get-Content $f -Raw })",
+      "PowerShell($files = 'src/PatternGen.Core/Patterns/FactoryMethod/FactoryMethodPatternParser.cs','src/PatternGen.Core/Patterns/Builder/BuilderPatternParser.cs','src/PatternGen.Core/Patterns/Composite/CompositePatternParser.cs','src/PatternGen.Core/Patterns/Observer/ObserverPatternParser.cs','src/PatternGen.Core/Modeling/Validation/EntityValidator.cs','src/PatternGen.Core/Modeling/Validation/Predicates/IsClassPredicate.cs','src/PatternGen.Core/Modeling/Validation/ModelContext.cs','.editorconfig','src/PatternGen.Api/PatternGen.Api.csproj','src/PatternGen.Contracts/ProjectContext.cs','src/PatternGen.Contracts/GenerateRequest.cs'; foreach \\($f in $files\\) { \"=== $f\"; Get-Content $f -Raw }; dotnet --list-sdks)",
+      "PowerShell(dotnet test *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(node C:\\\\Users\\\\petzi\\\\AppData\\\\Local\\\\Temp\\\\pg-gen\\\\gen-samples.js D:\\\\PatternGen; Get-ChildItem samples -Recurse -File | Select-Object -ExpandProperty FullName; Get-Content samples\\\\Strategy\\\\05-text-formatter.request.json -Raw)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(foreach \\($f in 'Observer/GameScore.Observable.cs','Observer/IScoreboard.cs','Strategy/ReportExporter.Strategy.cs','Builder/SqlQueryBuilder.cs','Composite/TaskGroup.cs','Composite/MachineAssembly.cs','FactoryMethod/PaymentProcessorCreator.cs'\\) { \"=== $f\"; Get-Content \"examples/PatternGen.SampleApp/Generated/$f\" -Raw })",
+      "PowerShell($t = \"$env:TEMP\\\\pg-gen\"; foreach \\($m in 'observer','factory','strategy','builder','composite'\\) { node \"$t\\\\write-files.js\" \"$t\\\\$m.js\" D:\\\\PatternGen\\\\examples\\\\PatternGen.SampleApp }; dotnet build examples\\\\PatternGen.SampleApp 2>&1 | Select-String -Pattern 'warning|error|Build succeeded' | Select-Object -First 30; dotnet run --project examples\\\\PatternGen.SampleApp --no-build)",
+      "PowerShell(dotnet new xunit *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(Select-String *)",
+      "PowerShell(Get-CimInstance *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(dotnet build *)",
+      "PowerShell($a = 'examples\\\\PatternGen.SampleApp'; foreach \\($f in 'Generated\\\\Entity\\\\ProductDto.cs','Generated\\\\Entity\\\\StaffMember.cs','Entity\\\\StaffMember.Behavior.cs','Generated\\\\Entity\\\\IInvoiceRepository.cs','Generated\\\\Builder\\\\UserProfileBuilder.cs','Generated\\\\Strategy\\\\Checkout.Strategy.cs','Strategy\\\\FlatTax.cs','Generated\\\\Observer\\\\IParcelObserver.cs','Observer\\\\CustomerNotifier.cs','Generated\\\\FactoryMethod\\\\INotification.cs'\\) { \"=== $f\"; Get-Content \"$a\\\\$f\" -Raw })"
+    ]
+  }
+}
