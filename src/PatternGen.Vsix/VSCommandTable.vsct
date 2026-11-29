@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="PatternGenPackage">
+    <Groups>
+      <Group guid="PatternGenCmdSet" id="PatternGenMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="PatternGenCmdSet" id="GenerateCommandId" priority="0x0100" type="Button">
+        <Parent guid="PatternGenCmdSet" id="PatternGenMenuGroup" />
+        <Strings>
+          <ButtonText>PatternGen: Generate from Model…</ButtonText>
+          <MenuText>PatternGen: Generate from Model…</MenuText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="PatternGenPackage" value="{F7E6D5C4-B3A2-4B1A-9F8E-D2C1B0A98765}" />
+
+    <GuidSymbol name="PatternGenCmdSet" value="{A1B2C3D4-E5F6-4A1B-9C2D-E3F4A5B6C7D8}">
+      <IDSymbol name="PatternGenMenuGroup" value="0x1020" />
+      <IDSymbol name="GenerateCommandId" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

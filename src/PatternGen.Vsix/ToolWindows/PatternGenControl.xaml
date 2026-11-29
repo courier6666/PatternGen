@@ -1,0 +1,84 @@
+<UserControl x:Class="PatternGen.Vsix.ToolWindows.PatternGenControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             mc:Ignorable="d"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+             Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+  </UserControl.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <ToolBarTray Grid.Row="0" IsLocked="True">
+      <ToolBar>
+        <Button x:Name="LoadButton" Content="Load JSON…" Padding="6,2" Click="OnLoad" />
+        <Button x:Name="GenerateButton" Content="Generate" Padding="6,2" Click="OnGenerate" />
+        <Button x:Name="WriteButton" Content="Write files" Padding="6,2" Click="OnWrite" IsEnabled="False" />
+      </ToolBar>
+    </ToolBarTray>
+
+    <TabControl Grid.Row="1" x:Name="MainTabs">
+      <TabItem Header="Model (JSON)">
+        <TextBox x:Name="ModelEditor"
+                 AcceptsReturn="True"
+                 AcceptsTab="True"
+                 TextWrapping="NoWrap"
+                 FontFamily="Consolas"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto" />
+      </TabItem>
+      <TabItem Header="Preview">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <ListBox x:Name="FilesList" Grid.Column="0"
+                   SelectionChanged="OnFileSelected">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{Binding RelativePath}" />
+                  <TextBlock Text=" (scaffold)" FontStyle="Italic"
+                             Visibility="{Binding Scaffold, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBox x:Name="FilePreview" Grid.Column="1"
+                   IsReadOnly="True"
+                   FontFamily="Consolas"
+                   VerticalScrollBarVisibility="Auto"
+                   HorizontalScrollBarVisibility="Auto" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Diagnostics">
+        <ListView x:Name="DiagnosticsList">
+          <ListView.View>
+            <GridView>
+              <GridViewColumn Header="Severity" Width="80" DisplayMemberBinding="{Binding Severity}" />
+              <GridViewColumn Header="Id" Width="90" DisplayMemberBinding="{Binding Id}" />
+              <GridViewColumn Header="Origin" Width="90" DisplayMemberBinding="{Binding Origin}" />
+              <GridViewColumn Header="File" Width="200" DisplayMemberBinding="{Binding File}" />
+              <GridViewColumn Header="Line" Width="50" DisplayMemberBinding="{Binding Line}" />
+              <GridViewColumn Header="Message" Width="500" DisplayMemberBinding="{Binding Message}" />
+            </GridView>
+          </ListView.View>
+        </ListView>
+      </TabItem>
+    </TabControl>
+
+    <StatusBar Grid.Row="2">
+      <StatusBarItem>
+        <TextBlock x:Name="StatusText" Text="Ready" />
+      </StatusBarItem>
+    </StatusBar>
+  </Grid>
+</UserControl>

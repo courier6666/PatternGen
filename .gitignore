@@ -33,8 +33,7 @@ launchSettings.json.user
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# Visual Studio extensions (VSIX)
-*.vsix
+
 *.pkgdef.merged
 extension.vsixmanifest.user
 *.vsixmanifest.user
